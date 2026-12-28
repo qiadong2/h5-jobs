@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毕业季的选择题：三段视频里的青年就业声音</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#ffffff; --ink:#202932; --muted:#6b7280;
+    --primary:#22303f; --primary-2:#33465a; --accent:#c9742f; --line:#e5e0d6;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:#e9e4d9; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+  }
+  .wrap{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;box-shadow:0 0 24px rgba(0,0,0,.12);}
+
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:50;max-width:480px;}
+
+  /* 封面 */
+  .hero{
+    background:linear-gradient(160deg,var(--primary) 0%,var(--primary-2) 100%);
+    color:#fff;padding:46px 22px 34px;
+  }
+  .hero .kicker{font-size:13px;letter-spacing:2px;opacity:.75;margin-bottom:14px;}
+  .hero h1{font-size:24px;line-height:1.4;margin-bottom:14px;font-weight:700;}
+  .hero .lede{font-size:14px;opacity:.9;line-height:1.8;}
+  .hero .meta{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);font-size:12.5px;opacity:.85;}
+  .hero .meta span{display:block;margin:2px 0;}
+
+  .notice{margin:16px 18px 0;background:#fdf3e8;border:1px dashed var(--accent);border-radius:var(--radius);padding:14px 16px;font-size:12.5px;color:#8a5a2b;}
+  .notice strong{color:var(--accent);}
+
+  nav.toc{margin:18px;padding:18px;background:var(--card);border-radius:var(--radius);border:1px solid var(--line);}
+  nav.toc h2{font-size:14px;margin-bottom:12px;color:var(--primary);}
+  nav.toc a{display:flex;align-items:center;gap:10px;padding:10px 4px;text-decoration:none;color:var(--ink);font-size:14px;border-bottom:1px solid var(--line);}
+  nav.toc a:last-child{border-bottom:none;}
+  nav.toc .num{width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;}
+  nav.toc a:hover{color:var(--accent);}
+
+  section{padding:26px 18px 6px;}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .sec-head .bar{width:6px;height:20px;background:var(--accent);border-radius:3px;}
+  .sec-head h2{font-size:18px;color:var(--primary);}
+  section p{font-size:14.5px;margin-bottom:12px;}
+  .muted{color:var(--muted);font-size:12.5px;}
+
+  .term{color:var(--accent);font-weight:600;cursor:pointer;border-bottom:1px dashed var(--accent);}
+  .note{display:none;margin:6px 0 14px;padding:10px 12px;background:#f7f4ee;border-left:3px solid var(--primary-2);border-radius:8px;font-size:13px;color:#3d4750;}
+  .note.open{display:block;}
+
+  /* 声音卡片 */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:18px;overflow:hidden;}
+  .card-head{padding:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .card-head .who h3{font-size:15.5px;color:var(--primary);}
+  .card-head .who .tag{font-size:12.5px;color:var(--accent);margin-top:2px;}
+  .card-head .arrow{flex:none;color:var(--muted);font-size:13px;transition:transform .2s;}
+  .card.open .card-head .arrow{transform:rotate(180deg);}
+  .card-body{display:none;padding:0 16px 16px;border-top:1px dashed var(--line);}
+  .card.open .card-body{display:block;}
+  .src{font-size:12px;color:var(--muted);margin:12px 0 8px;}
+  .card-body img{width:100%;border-radius:10px;margin:6px 0 8px;display:block;}
+  .quote{margin:10px 0;padding:12px 14px;background:#f7f4ee;border-radius:10px;font-size:14px;color:#3d4750;}
+  .detail-list{margin:8px 0 0 0;}
+  .detail-list li{font-size:13.5px;margin:6px 0 6px 18px;color:#3d4750;}
+  audio{width:100%;margin:10px 0 4px;}
+
+  /* 图集轮播 */
+  .gallery{margin:16px 0;}
+  .slides{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:#ddd;}
+  .slide{display:none;width:100%;height:100%;}
+  .slide.active{display:block;}
+  .slide img{width:100%;height:100%;object-fit:cover;}
+  .gallery-nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;}
+  .gallery-nav button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-size:13px;color:var(--primary);cursor:pointer;}
+  .dots{display:flex;gap:6px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:#c9c2b4;}
+  .dot.active{background:var(--accent);}
+  .caption{font-size:12px;color:var(--muted);margin-top:8px;}
+
+  /* 信息图 */
+  .chart{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:16px 0;}
+  .chart h4{font-size:14px;margin-bottom:4px;color:var(--primary);}
+  .bar-row{margin:14px 0;}
+  .bar-row .label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+  .bar-track{height:12px;background:#eee7da;border-radius:6px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:6px;background:var(--primary-2);}
+  .bar-row:nth-child(3) .bar-fill{background:var(--accent);}
+  .bar-row:nth-child(4) .bar-fill{background:#7d9c87;}
+
+  /* 尾注 */
+  .notes{background:var(--primary);color:#e7ebef;margin-top:26px;padding:26px 18px;}
+  .notes h2{font-size:16px;margin-bottom:14px;color:#fff;}
+  .notes h3{font-size:13px;margin:14px 0 6px;color:#ffd9b5;}
+  .notes p,.notes li{font-size:12.5px;opacity:.9;}
+  .notes ul{margin-left:18px;}
+  .notes .sign{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;opacity:.85;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="progress"></div>
+
+  <!-- ===== 封面 ===== -->
+  <header class="hero">
+    <div class="kicker">融合新闻 · H5 深度报道</div>
+    <h1>毕业季的选择题<br>三段视频里的青年就业声音</h1>
+    <p class="lede">择业观引导、一个应届毕业生的求职坚持、街头青年就业群像——三段公开视频，呈现当代大学生在就业面前的考虑、压力与期待。</p>
+    <div class="meta">
+      <span>班级：25网络与新媒体2班</span>
+      <span>成员：王佳琪（独立完成）</span>
+      <span>完成日期：2026年12月29日</span>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>素材说明：</strong>本作品为课程作业，报道素材取自三个公开视频（出处见尾注）；现场截图与音频片段均从原视频截取，人物引语据视频字幕整理，原意未作改动。
+  </div>
+
+  <!-- ===== 目录 ===== -->
+  <nav class="toc" aria-label="章节目录">
+    <h2>目录</h2>
+    <a href="#sec1"><span class="num">1</span>导语：毕业季的就业话题</a>
+    <a href="#sec2"><span class="num">2</span>三段声音：引导、坚持与群像</a>
+    <a href="#sec3"><span class="num">3</span>观察：选择背后的几个层面</a>
+    <a href="#notes"><span class="num">4</span>素材出处与声明</a>
+  </nav>
+
+  <!-- ===== 板块一 ===== -->
+  <section id="sec1">
+    <div class="sec-head"><span class="bar"></span><h2>导语：毕业季的就业话题</h2></div>
+    <p>又到毕业季，就业再次成为年轻人讨论的热点。本作品以三个公开视频为素材：一段来自高校账号的择业观讲解，一段对应届毕业生求职经历的访谈，一组街头青年就业群像。它们分别对应引导者、求职者和同龄人三个视角，共同呈现当代青年在就业面前的考虑、难处与期待。</p>
+    <p>视频中提到的两个常被讨论的路径概念：<span class="term" data-note="n1">考研考公</span>与<span class="term" data-note="n2">灵活就业</span>，点击词语查看释义。</p>
+    <div class="note" id="n1"><strong>考研考公：</strong>毕业后继续备考研究生入学考试或公务员（含事业单位）招录考试，属于升学或进入体制内路径的准备阶段。</div>
+    <div class="note" id="n2"><strong>灵活就业：</strong>指不与单一用人单位建立长期劳动关系的就业形态，如自由职业、平台零工、个体经营、自媒体创作等。</div>
+    <p class="muted">说明：本报道素材以求职选择与就业心态为主，未对“慢就业”“灵活就业”作单独统计。</p>
+  </section>
+
+  <!-- ===== 板块二 ===== -->
+  <section id="sec2">
+    <div class="sec-head"><span class="bar"></span><h2>三段声音</h2></div>
+    <p>三段素材分别来自不同视角，点击卡片展开图文与音频（交互：点击展开）。</p>
+
+    <!-- 卡片 1 -->
+    <div class="card" data-card>
+      <div class="card-head">
+        <div class="who">
+          <h3>声音一｜择业观引导</h3>
+          <div class="tag">高校账号 · 择业观念讲解</div>
+        </div>
+        <div class="arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <p class="src">来源：抖音账号“天津大学笃行致远”（抖音号 62071173385），发布于 2024 年 7 月 29 日。</p>
+        <img src="assets/v1.jpg" alt="视频一画面：主讲人在书架前讲解">
+        <ul class="detail-list">
+          <li>视频以马克思《青年在选择职业时的考虑》为线索，讨论青年应当如何择业。</li>
+          <li>择业态度要严肃认真：确认自己对所选职业是否怀有真正热情，把个人发展与社会需要结合起来。</li>
+          <li>不求虚荣：值得追求的不是职业的外在光环，而是全力以赴后的问心无愧。</li>
+          <li>切合实际：不随波逐流，考虑自身能力与现实状况，立足社会需要规划职业理想。</li>
+        </ul>
+        <audio controls preload="none" src="assets/v1.m4a"></audio>
+        <p class="caption">音频片段截取自原视频，为课程作业素材引用。</p>
+      </div>
+    </div>
+
+    <!-- 卡片 2 -->
+    <div class="card" data-card>
+      <div class="card-head">
+        <div class="who">
+          <h3>声音二｜一个应届毕业生的求职坚持</h3>
+          <div class="tag">人物访谈 · 22 岁应届毕业生</div>
+        </div>
+        <div class="arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <p class="src">来源：抖音账号“三联生活周刊”（抖音号 lifeweek），发布于 2025 年 2 月 26 日；受访者刘子润，22 岁，应届毕业生。</p>
+        <img src="assets/v2.jpg" alt="视频二画面：受访者刘子润接受访谈">
+        <ul class="detail-list">
+          <li>他谈到找工作并不容易：毕业生数量多，岗位供给有限，求职过程需要吃苦。</li>
+          <li>班级约五十人，临近毕业时确定直接找工作的不到十人，多数人选择考研、考公。</li>
+          <li>他自认不是研究型的人，从大一开始找实习、积累经历，曾为打磨简历熬夜修改。</li>
+          <li>有过辛苦的实习通勤经历，仍选择留在北京继续打拼，“不想回老家，要跟北京较劲到底”。</li>
+        </ul>
+        <audio controls preload="none" src="assets/v2.m4a"></audio>
+        <p class="caption">引语据视频字幕整理；音频片段截取自原视频。</p>
+      </div>
+    </div>
+
+    <!-- 卡片 3 -->
+    <div class="card" data-card>
+      <div class="card-head">
+        <div class="who">
+          <h3>声音三｜街头青年就业群像</h3>
+          <div class="tag">街头采访 · 多位年轻受访者</div>
+        </div>
+        <div class="arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <p class="src">来源：抖音账号“正在re点”（抖音号 60908935838），发布于 2023 年 10 月 25 日；采访地点为城市步行街、店铺门口等户外场景。</p>
+        <img src="assets/v3.jpg" alt="视频三画面：街头采访受访者">
+        <ul class="detail-list">
+          <li>有受访者提到学历门槛：不少公司先看学历，非 985/211 容易被筛掉，所学专业知识未必用得上。</li>
+          <li>有人认为普通学历找工作偏难，高学历者对工作的要求也更高。</li>
+          <li>受访者普遍谈到就业焦虑，也有人坦言“想摆烂”；对理想职场的期待集中在双休、朝九晚六、不打卡、能和朋友聚会放松。</li>
+        </ul>
+        <audio controls preload="none" src="assets/v3.m4a"></audio>
+        <p class="caption">观点据视频字幕整理；音频片段截取自原视频。</p>
+      </div>
+    </div>
+
+    <!-- 图集轮播 -->
+    <div class="gallery">
+      <div class="slides" id="slides">
+        <div class="slide active"><img src="assets/v1.jpg" alt="素材截图一：择业观讲解现场"></div>
+        <div class="slide"><img src="assets/v2.jpg" alt="素材截图二：应届毕业生访谈"></div>
+        <div class="slide"><img src="assets/v3.jpg" alt="素材截图三：街头采访现场"></div>
+      </div>
+      <div class="gallery-nav">
+        <button id="prev" aria-label="上一张">‹</button>
+        <div class="dots" id="dots"></div>
+        <button id="next" aria-label="下一张">›</button>
+      </div>
+      <p class="caption">图 1—3：截图依次来自上述三个原视频，拍摄/制作者为原账号，本作品仅作课程作业引用。</p>
+    </div>
+
+    <!-- 信息图 -->
+    <div class="chart">
+      <h4>受访者口述的班级去向（视频二）</h4>
+      <div class="bar-row">
+        <div class="label"><span>直接找工作</span><span>不到 10 人</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:18%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="label"><span>考研 / 考公</span><span>多数同学</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+      </div>
+      <p class="caption">注：数据为受访者口述的班级（约 50 人）情况，来自视频字幕，非抽样统计结果，不代表全体毕业生。</p>
+    </div>
+  </section>
+
+  <!-- ===== 板块三 ===== -->
+  <section id="sec3">
+    <div class="sec-head"><span class="bar"></span><h2>观察：选择背后的几个层面</h2></div>
+    <p>三段素材放在一起，可以看到就业话题的几个层面。以下分析均以这三段视频内容为依据，未补充视频之外的事实。</p>
+    <p><strong>一是个体路径的分化。</strong>有人直接求职，有人备考升学，也有人在观望和调整中，毕业之后的选择并不单一。</p>
+    <p><strong>二是现实压力的共性。</strong>岗位供给、学历门槛、实习经历和通勤辛苦，是受访者反复提到的难处。</p>
+    <p><strong>三是观念引导的作用。</strong>高校与社会通过择业观讨论，帮助年轻人把个人兴趣、能力与社会需要结合起来考虑。</p>
+    <p><strong>四是对工作的朴素期待。</strong>受访者希望工作有边界、有休息，能够兼顾生活与朋友相处。本报道只呈现素材中的处境与声音，不对哪一种选择作高下评判。</p>
+  </section>
+
+  <!-- ===== 尾注 ===== -->
+  <footer class="notes" id="notes">
+    <h2>素材出处与声明</h2>
+    <h3>视频来源清单</h3>
+    <ul>
+      <li>视频一：抖音账号“天津大学笃行致远”（抖音号 62071173385），发布于 2024 年 7 月 29 日。</li>
+      <li>视频二：抖音账号“三联生活周刊”（抖音号 lifeweek），发布于 2025 年 2 月 26 日。</li>
+      <li>视频三：抖音账号“正在re点”（抖音号 60908935838），发布于 2023 年 10 月 25 日。</li>
+    </ul>
+    <h3>素材版权说明</h3>
+    <p>页面截图与音频片段均由上述原视频截取，仅用于本课程作业的非商业性课堂展示；视频、画面与肖像版权归原作者及平台所有，如涉及授权问题，请联系制作者作下架处理。</p>
+    <h3>信源与采访说明</h3>
+    <p>本作品素材来自上述公开视频，未另开展线下一手采访；人物观点与引语据视频字幕整理，忠于原意，未作断章取义。</p>
+    <h3>AI 使用声明</h3>
+    <p>AI 工具仅用于素材整理、文字润色与版式参考；视频事实、人物身份与引语均以原视频内容为准，未使用 AI 生成虚构采访内容。</p>
+    <div class="sign">
+      <p>班级：25网络与新媒体2班　成员：王佳琪（独立完成）　完成日期：2026 年 12 月 29 日</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  var bar = document.getElementById('progress');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  });
+
+  document.querySelectorAll('.term').forEach(function(t){
+    t.addEventListener('click', function(){
+      var n = document.getElementById(t.dataset.note);
+      n.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('[data-card]').forEach(function(card){
+    card.querySelector('.card-head').addEventListener('click', function(){
+      card.classList.toggle('open');
+    });
+  });
+
+  var slides = document.querySelectorAll('.slide');
+  var dotsBox = document.getElementById('dots');
+  var idx = 0, timer;
+  slides.forEach(function(_, i){
+    var d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    dotsBox.appendChild(d);
+  });
+  var dots = dotsBox.querySelectorAll('.dot');
+  function show(i){
+    idx = (i + slides.length) % slides.length;
+    slides.forEach(function(s, k){ s.classList.toggle('active', k === idx); });
+    dots.forEach(function(d, k){ d.classList.toggle('active', k === idx); });
+  }
+  function auto(){ timer = setInterval(function(){ show(idx + 1); }, 4000); }
+  document.getElementById('prev').addEventListener('click', function(){ clearInterval(timer); show(idx - 1); auto(); });
+  document.getElementById('next').addEventListener('click', function(){ clearInterval(timer); show(idx + 1); auto(); });
+  auto();
+</script>
+</body>
+</html>
